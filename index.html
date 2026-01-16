@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <meta property="og:title" content="KAIDO YAMANOTE | 札幌・山の手 大型犬可リノベーション賃貸">
+    <meta property="og:description" content="【全9戸募集開始】賃料140,000円〜162,000円。札幌・山の手。大型犬・多頭飼育OKの3LDK賃貸。">
+    <meta property="og:image" content="hero1.jpg">
+    <meta property="og:type" content="website">
+
+    <title>KAIDO YAMANOTE | 札幌・山の手 大型犬可リノベーション賃貸</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Shippori Mincho"', 'serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        gothic: ['"Zen Kaku Gothic New"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            black: '#111111', 
+                            gray: '#f5f5f5',
+                            gold: '#b89f78',
+                            darkGold: '#9e8660',
+                            charcoal: '#2a2a2a',
+                        }
+                    },
+                    letterSpacing: {
+                        widest: '.2em',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #ffffff; color: #111; overflow-x: hidden; }
+        
+        /* アニメーション関連 */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 1.0s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .hover-zoom { overflow: hidden; }
+        .hover-zoom img { transition: transform 2s ease; }
+        .hover-zoom:hover img { transform: scale(1.05); }
+
+        /* スライドショー設定 */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            z-index: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+        /* 穏やかな動き */
+        .kenburns-mild {
+            animation: kenburnsMild 20s infinite alternate;
+        }
+        @keyframes kenburnsMild {
+            from { transform: scale(1.0); }
+            to { transform: scale(1.08); } 
+        }
+
+        /* 地図フィルター */
+        .map-filter { filter: grayscale(100%); transition: filter 0.5s; }
+        .map-filter:hover { filter: grayscale(0%); }
+
+        /* フォームのスタイル */
+        .input-minimal {
+            width: 100%;
+            background: transparent;
+            border-bottom: 1px solid #555;
+            color: #fff;
+            padding: 10px 0;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .input-minimal:focus {
+            border-bottom: 1px solid #b89f78;
+        }
+        .input-minimal::placeholder {
+            color: #777;
+            font-size: 0.9em;
+        }
+
+        /* テーブルスタイル */
+        .rent-table th, .rent-table td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .rent-table th {
+            background-color: #f5f5f5;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        /* ライトボックス（拡大表示）用スタイル */
+        #lightbox {
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s linear;
+        }
+        #lightbox.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .lightbox-img {
+            max-height: 90vh;
+            max-width: 90vw;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased pb-24 md:pb-0">
+
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center cursor-pointer p-4" onclick="closeLightbox()">
+        <div class="relative">
+            <img id="lightbox-img" src="" class="lightbox-img shadow-2xl" alt="Full size">
+            <p class="text-white text-center mt-4 text-xs tracking-widest font-gothic">CLICK TO CLOSE</p>
+        </div>
+    </div>
+
+    <nav class="fixed w-full z-40 px-6 py-4 flex justify-between items-center bg-white/90 backdrop-blur-sm border-b border-gray-100 transition-all duration-300">
+        <div class="flex flex-col">
+            <span class="font-serif text-xl tracking-widest text-brand-black">KAIDO YAMANOTE</span>
+        </div>
+        <div class="hidden md:flex items-center gap-4">
+            <span class="bg-brand-black text-white text-[11px] px-4 py-2 font-gothic tracking-widest">大型犬・多頭飼い可</span>
+            <a href="#contact" class="bg-brand-gold text-white px-6 py-2 text-[11px] tracking-[0.1em] hover:bg-black transition duration-500 font-gothic font-bold">
+                内覧・お問い合わせ
+            </a>
+        </div>
+    </nav>
+
+    <header class="relative w-full h-[90vh] overflow-hidden flex items-center justify-center bg-brand-gray">
+        <div id="hero-slider" class="absolute inset-0 w-full h-full">
+            <div class="hero-slide active">
+                 <img src="hero1.jpg" class="w-full h-full object-cover brightness-75 kenburns-mild" alt="Main Visual 1">
+            </div>
+            <div class="hero-slide">
+                <img src="hero2.jpg" class="w-full h-full object-cover brightness-75 kenburns-mild" alt="Main Visual 2">
+            </div>
+            <div class="hero-slide">
+                <img src="hero3.jpg" class="w-full h-full object-cover brightness-75 kenburns-mild" alt="Main Visual 3">
+            </div>
+        </div>
+        
+        <div class="absolute z-20 top-1/2 left-6 md:left-24 transform -translate-y-1/2 max-w-4xl w-full px-4">
+            <div class="reveal">
+                <div class="flex flex-wrap items-center gap-4 mb-6">
+                   <span class="bg-brand-gold text-white text-xs px-3 py-1 font-gothic tracking-widest">大型ペット可 3LDK</span>
+                    <span class="text-white text-xs font-gothic tracking-widest border border-white/30 px-3 py-1">GRAND OPEN</span>
+                </div>
+                
+                <h1 class="text-4xl md:text-6xl leading-tight text-white font-medium mb-6 font-sans drop-shadow-lg">
+                    大型犬と、<br>
+                    快適に暮らせる賃貸。
+                </h1>
+                
+                <p class="text-xl md:text-2xl font-gothic font-bold text-white mb-4 drop-shadow-md">
+                    <span class="text-sm font-normal align-middle mr-2 bg-white/20 px-2 py-1">賃料</span>140,000円 〜
+                </p>
+
+                <p class="text-sm md:text-base text-white/90 font-gothic mb-8 tracking-widest leading-loose">
+                    多頭飼い・希少動物OK ／ 敷金礼金0 ／ フリーレント有
+                 </p>
+
+                <div class="w-16 h-[1px] bg-white mb-8"></div>
+                <p class="text-sm md:text-base text-white tracking-widest leading-loose font-gothic drop-shadow-md">
+                    札幌・山の手 リノベーション賃貸。<br>
+                    77㎡超・RC造・駐車場あり。<br>
+                    妥協しない家族へ贈る、新しい選択肢。
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 bg-brand-gold relative overflow-hidden text-white">
+        <div class="absolute top-0 right-0 w-1/2 h-full opacity-10 pointer-events-none">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" class="w-full h-full fill-current">
+                <path d="M44.7,-76.4C58.9,-69.2,71.8,-59.1,81.6,-46.6C91.4,-34.1,98.2,-19.2,95.8,-5.3C93.4,8.6,81.8,21.5,70.5,32.4C59.2,43.3,48.2,52.2,36.4,60.6C24.6,69,12,77,-0.9,78.5C-13.8,80,-27.9,75,-40.4,66.8C-52.9,58.6,-63.8,47.2,-71.4,34.4C-79,21.6,-83.3,7.4,-80.7,-5.4C-78.1,-18.2,-68.6,-29.6,-58.1,-39.3C-47.6,-49,-36.1,-57,-23.9,-65.4C-11.7,-73.8,1.2,-82.6,14.6,-84.9C28,-87.2,41.9,-83,44.7,-76.4Z" transform="translate(100 100)" />
+            </svg>
+        </div>
+
+        <div class="max-w-5xl mx-auto px-6 reveal relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-white/80 text-xs tracking-[0.3em] block mb-4 font-serif">PREMIUM BENEFITS</span>
+                <h3 class="font-serif text-3xl md:text-4xl mb-6">入居者限定特典</h3>
+                <p class="font-gothic text-white/90 leading-loose max-w-2xl mx-auto">
+                    新しい暮らしのスタートを、より豊かに。<br>
+                    あなたとペットのライフスタイルに合わせて選べる、特別なプレゼントをご用意しました。
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-brand-black">
+                <div class="bg-white p-8 shadow-lg transform hover:-translate-y-2 transition duration-500">
+                    <div class="text-brand-gold mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a2.5 2.5 0 0 1 2.5 2.5V4h-5v-.5A2.5 2.5 0 0 1 8 1zm3.5 3v-.5a3.5 3.5 0 1 0-7 0V4H1v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V4h-3.5z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3 font-sans border-b border-brand-gold pb-2 inline-block">新生活サポート</h4>
+                    <p class="text-sm text-gray-600 font-gothic leading-relaxed">
+                        <span class="font-bold text-gray-800 block mb-1">家具・家電・引越し費用</span>
+                        新居に合わせた家具や最新家電、または引越し費用を補助。初期費用の負担を軽減し、スムーズな新生活をバックアップします。
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 shadow-lg transform hover:-translate-y-2 transition duration-500">
+                    <div class="text-brand-gold mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/><path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.06L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3 font-sans border-b border-brand-gold pb-2 inline-block">ペット用品贈呈</h4>
+                    <p class="text-sm text-gray-600 font-gothic leading-relaxed">
+                        <span class="font-bold text-gray-800 block mb-1">プレミアムグッズ</span>
+                        大型犬用のケージやベッド、高品質なフードボウルなど。愛犬・愛猫のための厳選アイテムをプレゼントいたします。
+                    </p>
+                </div>
+
+                <div class="bg-white p-8 shadow-lg transform hover:-translate-y-2 transition duration-500">
+                    <div class="text-brand-gold mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3 font-sans border-b border-brand-gold pb-2 inline-block">プチリノベーション</h4>
+                    <p class="text-sm text-gray-600 font-gothic leading-relaxed">
+                        <span class="font-bold text-gray-800 block mb-1">カスタマイズ施工</span>
+                        猫ちゃんのためのキャットウォーク設置や、ワンちゃんのための床材コーティング・スロープ設置など、ペットの種類に合わせたプチリノベーションもご相談可能です。
+                    </p>
+                </div>
+            </div>
+            <p class="text-center text-xs text-white/70 mt-10 font-gothic">※特典はいずれかをお選びいただけます。詳細は内覧時にお問い合わせください。</p>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-charcoal text-white relative">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="flex flex-col md:flex-row gap-12 items-start">
+                <div class="md:w-1/3 sticky top-24">
+                    <span class="text-brand-gold text-xs tracking-[0.3em] block mb-4 font-serif">PET LIFE SUPPORT</span>
+                    <h3 class="font-serif text-3xl md:text-4xl mb-6 leading-tight">充実の<br>ペット施設</h3>
+                    <p class="font-gothic text-gray-400 leading-loose text-sm mb-8">
+                        医療から日々のケアまで。<br>
+                        徒歩圏内・近隣エリアに、<br>
+                        ペットとの暮らしを支える<br>
+                        専門店や施設が充実しています。<br>
+                        万が一の時も安心の環境です。
+                    </p>
+                    <div class="w-16 h-[2px] bg-brand-gold"></div>
+                </div>
+
+                <div class="md:w-2/3 grid grid-cols-1 gap-6">
+                    <div class="bg-white/5 border border-white/10 p-6 flex gap-6 items-start hover:bg-white/10 transition duration-300">
+                        <div class="text-brand-gold shrink-0 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M8.5 5.034v1.1l.953-.55.5.867L9 6.034V7.1a.5.5 0 0 1-.5.5h-1a.5.5 0 0 1-.5-.5V6.034l-.953.433-.5-.867.953-.55v-1.1l-.953.55-.5-.867L7 3.966V2.9a.5.5 0 0 1 .5-.5h1a.5.5 0 0 1 .5.5v1.066l.953-.55.5.867-.953.55zM13.25 9a.25.25 0 0 1 .25.25v.5c0 .138.112.25.25.25h.5a.25.25 0 0 1 .25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25.25v.5a.25.25 0 0 1-.25.25h-.5a.25.25 0 0 1-.25-.25v-.5a.25.25 0 0 1 .25-.25h.5zM13 2a1 1 0 0 1 1 1v1h-1v1h1v1h-1v1h1v1h-1v1h1v1h-1v1h1v1a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-1h1v-1H2v-1h1v-1H2v-1h1v-1H2v-1h1V3a1 1 0 0 1 1-1h10z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 font-sans">緊急対応・往診専門病院</h4>
+                            <p class="text-sm text-gray-400 font-gothic leading-relaxed">
+                                夜間や急な体調不良時にも対応可能な「緊急対応病院」が近隣に所在。また、移動が困難な大型犬にも嬉しい「往診専門」の獣医師もエリアに対応しており、自宅でのケアも可能です。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 flex gap-6 items-start hover:bg-white/10 transition duration-300">
+                        <div class="text-brand-gold shrink-0 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0zm4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4zm-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10c-2.29 0-3.516.68-4.168 1.332-.678.678-.83 1.418-.832 1.664h10z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 font-sans">ペットシッター・ホテル</h4>
+                            <p class="text-sm text-gray-400 font-gothic leading-relaxed">
+                                旅行や出張時に頼れるペットホテルや、ご自宅でお世話をしてくれるプロのペットシッターサービスが充実。多頭飼いの方も安心して任せられる環境が整っています。
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/10 p-6 flex gap-6 items-start hover:bg-white/10 transition duration-300">
+                        <div class="text-brand-gold shrink-0 mt-1">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="currentColor" viewBox="0 0 16 16"><path d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/></svg>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold mb-2 font-sans">トリミングサロン</h4>
+                            <p class="text-sm text-gray-400 font-gothic leading-relaxed">
+                                近隣にトリミングサロンも。定期的なシャンプーやカットで、愛犬を清潔・快適に保てます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white">
+      <div class="max-w-4xl mx-auto text-center reveal">
+            <span class="text-brand-gold text-xs tracking-[0.3em] block mb-4 font-serif">CONCEPT</span>
+            <h2 class="text-2xl md:text-3xl leading-relaxed text-brand-black font-bold mb-10">
+                札幌では極めて稀な、<br>
+                「一棟丸ごと」リノベーション賃貸。
+            </h2>
+            <p class="text-gray-600 text-sm md:text-base leading-loose font-gothic mb-12 text-justify md:text-center max-w-2xl mx-auto">
+                ただの内装リフォームではありません。<br>
+                築41年のヴィンテージマンションが持つ「重厚感」はそのままに、
+                配管・設備・間取りのすべてを現代のハイグレード仕様へ刷新。<br>
+                札幌市内でも事例の少ない、大型犬と快適に暮らせる賃貸物件です。
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
+                <div class="bg-brand-gray p-6 border-l-4 border-brand-gold">
+                    <h3 class="font-bold text-lg mb-2 font-sans">大型犬・多頭飼育 OK</h3>
+                    <p class="text-xs text-gray-500 font-gothic">「相談可」ではなく「入居前提」。気兼ねなく暮らせます。</p>
+                </div>
+                <div class="bg-brand-gray p-6 border-l-4 border-brand-gold">
+                    <h3 class="font-bold text-lg mb-2 font-sans">全戸77㎡〜の3LDK</h3>
+                    <p class="text-xs text-gray-500 font-gothic">大型ケージも余裕。RC造で遮音性も安心。</p>
+                </div>
+                <div class="bg-brand-gray p-6 border-l-4 border-brand-gold">
+                    <h3 class="font-bold text-lg mb-2 font-sans">山の手公園 徒歩2分</h3>
+                    <p class="text-xs text-gray-500 font-gothic">毎日の散歩が最高の時間に。自然豊かな環境。</p>
+                </div>
+                <div class="bg-brand-gray p-6 border-l-4 border-brand-gold">
+                    <h3 class="font-bold text-lg mb-2 font-sans">駐車場・都市ガス</h3>
+                    <p class="text-xs text-gray-500 font-gothic">大型車駐車可。経済的な都市ガス・ロードヒーティング完備。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-brand-gray">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="mb-16 text-center reveal">
+                <h3 class="font-serif text-4xl text-brand-black mb-2">Room Tour</h3>
+                <p class="text-[10px] tracking-[0.3em] text-gray-500 font-gothic">新築同様のフルリノベーション / 画像クリックで拡大</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 auto-rows-[300px] md:auto-rows-[400px] mb-16 reveal">
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom md:col-span-2 md:row-span-2 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room01.jpg" class="w-full h-full object-cover" alt="Living 1">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room02.jpg" class="w-full h-full object-cover" alt="Living 2">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room03.jpg" class="w-full h-full object-cover" alt="Kitchen 1">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom md:col-span-2 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room04.jpg" class="w-full h-full object-cover" alt="Kitchen 2">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room05.jpg" class="w-full h-full object-cover" alt="Bedroom 1">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room06.jpg" class="w-full h-full object-cover" alt="Bedroom 2">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room07.jpg" class="w-full h-full object-cover" alt="Entrance">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room08.jpg" class="w-full h-full object-cover" alt="Bathroom">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom md:col-span-2 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room09.jpg" class="w-full h-full object-cover" alt="Toilet">
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 hover-zoom md:col-span-2 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="room10.jpg" class="w-full h-full object-cover" alt="Detail">
+                </div>
+            </div>
+
+            <div class="reveal mb-24">
+                <div class="bg-white border border-gray-200 p-6 md:p-8">
+                    <h4 class="text-center font-serif text-xl text-brand-black mb-6">Equipment</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 font-gothic text-center">
+                        <div class="border-b md:border-b-0 md:border-r border-gray-100 pb-4 md:pb-0">
+                            <span class="block text-brand-gold text-2xl mb-2">●</span>
+                            <span class="font-bold block mb-1">スマホ対応オートロック</span>
+                            <span class="text-xs text-gray-500">外出先からでも対応可能</span>
+                        </div>
+                        <div class="border-b md:border-b-0 md:border-r border-gray-100 pb-4 md:pb-0">
+                            <span class="block text-brand-gold text-2xl mb-2">●</span>
+                            <span class="font-bold block mb-1">インターネット無料</span>
+                            <span class="text-xs text-gray-500">高速 1Gbps / Wi-Fi完備</span>
+                        </div>
+                        <div>
+                            <span class="block text-brand-gold text-2xl mb-2">●</span>
+                            <span class="font-bold block mb-1">冷暖房エアコン</span>
+                            <span class="text-xs text-gray-500">各部屋 2〜3基設置</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-12 text-center reveal pt-12 border-t border-gray-300">
+                <h3 class="font-serif text-2xl text-brand-black mb-2">Common Area</h3>
+                <p class="text-[10px] tracking-[0.3em] text-gray-500 font-gothic">デザインされた共用スペース / 画像クリックで拡大</p>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 auto-rows-[300px] md:auto-rows-[400px] reveal mb-12">
+                <div class="group relative overflow-hidden bg-white p-1 md:col-span-2 md:row-span-2 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="common01.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Facade">
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2">
+                        <p class="text-xs font-bold font-sans">外観</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 cursor-pointer" onclick="openLightbox(this)">
+                     <img src="common02.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Corridor">
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2">
+                        <p class="text-xs font-bold font-sans">ホテルライクな内廊下</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="common03.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Entrance Hall">
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2">
+                        <p class="text-xs font-bold font-sans">エントランスホール</p>
+                    </div>
+                </div>
+                <div class="group relative overflow-hidden bg-white p-1 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="common04.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Building Entrance">
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2">
+                        <p class="text-xs font-bold font-sans">建物入り口</p>
+                    </div>
+                </div>
+                 <div class="group relative overflow-hidden bg-white p-1 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="common05.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110" alt="Security">
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2">
+                        <p class="text-xs font-bold font-sans">顔認証オートロック</p>
+                    </div>
+                </div>
+                 <div class="group relative overflow-hidden bg-white p-1 md:col-span-2 cursor-pointer" onclick="openLightbox(this)">
+                    <img src="common06.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 grayscale opacity-50 mix-blend-multiply" alt="Common Plan">
+                    <div class="absolute bottom-0 left-0 bg-white/90 px-4 py-2">
+                        <p class="text-xs font-bold font-sans">平面図</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reveal max-w-5xl mx-auto bg-white border-l-4 border-brand-black p-6 md:p-10 shadow-sm">
+                <h4 class="font-serif text-xl mb-6 text-brand-black">Facility List</h4>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-y-6 gap-x-4 font-gothic text-sm text-gray-700">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-gold rounded-full"></span>
+                        宅配ボックス完備
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-gold rounded-full"></span>
+                        監視カメラ（2台）完備
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-gold rounded-full"></span>
+                        顔認証オートロック
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-gold rounded-full"></span>
+                        各部屋トランクルーム完備
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-gold rounded-full"></span>
+                        駐車場完備 (全9戸分確保)
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 bg-brand-gold rounded-full"></span>
+                        敷地内ロードヒーティング
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6">
+             <div class="mb-16 text-center reveal">
+                <span class="text-brand-gold text-xs tracking-[0.3em] block mb-4 font-serif">SURROUNDINGS</span>
+                <h3 class="font-serif text-3xl text-brand-black mb-2">Life Information</h3>
+                <p class="text-xs text-gray-500 font-gothic">暮らしを彩る周辺環境</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 reveal mb-10">
+                <div class="space-y-4">
+                    <div class="aspect-[4/3] bg-gray-100 overflow-hidden shadow-sm">
+                        <img src="area01.jpg" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Area 1">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg font-sans">山の手公園 (徒歩2分)</h4>
+                        <p class="text-sm text-gray-500 mt-2 font-gothic leading-relaxed">
+                            四季折々の自然を感じられる広大な公園。毎日の愛犬とのお散歩コースに最適です。
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="aspect-[4/3] bg-gray-100 overflow-hidden shadow-sm">
+                        <img src="area02.jpg" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Area 2">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg font-sans">札幌市山の手図書館 (徒歩7分)</h4>
+                        <p class="text-sm text-gray-500 mt-2 font-gothic leading-relaxed">
+                            静かな環境で読書や調べものができる地域の図書館。休日のリラックスタイムに。
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="aspect-[4/3] bg-gray-100 overflow-hidden shadow-sm">
+                        <img src="area03.jpg" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Area 3">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg font-sans">地下鉄 琴似駅 (徒歩18分)</h4>
+                        <p class="text-sm text-gray-500 mt-2 font-gothic leading-relaxed">
+                            最寄りの地下鉄駅。周辺には飲食店やショッピングモールも充実しており便利です。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 reveal mb-16 max-w-4xl mx-auto">
+                <div class="space-y-4">
+                    <div class="aspect-[16/9] bg-gray-100 overflow-hidden shadow-sm">
+                        <img src="area04.jpg" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Area 4">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg font-sans">サツドラ・スーパー (徒歩1分〜)</h4>
+                        <p class="text-sm text-gray-500 mt-2 font-gothic leading-relaxed">
+                            サツドラまで徒歩1分、ラルズマートまで徒歩4分。日用品の買い出しが非常にスムーズです。
+                        </p>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="aspect-[16/9] bg-gray-100 overflow-hidden shadow-sm">
+                        <img src="area05.jpg" class="w-full h-full object-cover hover:scale-105 transition duration-700" alt="Area 5">
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-lg font-sans">自然豊かな住環境</h4>
+                        <p class="text-sm text-gray-500 mt-2 font-gothic leading-relaxed">
+                            三角山を望む、緑豊かなロケーション。治安も良く、落ち着いた暮らしが叶います。
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-4xl mx-auto bg-brand-gray p-8 reveal">
+                <h4 class="font-bold text-brand-black mb-4 border-l-4 border-brand-gold pl-3">指定学区</h4>
+                <div class="flex flex-col md:flex-row gap-8 mb-4 font-gothic text-sm">
+                    <div class="flex-1">
+                        <span class="block text-xs text-gray-500">小学校</span>
+                        <p class="text-lg font-bold">札幌市立山の手小学校</p>
+                        <p class="text-xs mt-1">徒歩2分 (170m)</p>
+                    </div>
+                    <div class="flex-1">
+                        <span class="block text-xs text-gray-500">中学校</span>
+                        <p class="text-lg font-bold">札幌市立琴似中学校</p>
+                        <p class="text-xs mt-1">徒歩5分 (350m)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row gap-16 items-start">
+            <div class="md:w-1/2 reveal space-y-6">
+                <span class="text-brand-gold text-xs tracking-[0.3em] block font-serif">FLOOR PLAN</span>
+                <h3 class="text-2xl text-brand-black font-sans font-bold mb-4">選べる2つのスタイル</h3>
+                <div class="grid grid-cols-1 gap-8">
+                    <div class="border border-gray-200 bg-brand-gray p-6 relative">
+                        <div class="flex justify-between items-center mb-4 border-b border-gray-300 pb-2">
+                            <h4 class="font-serif text-2xl text-brand-gold">TYPE A</h4>
+                            <span class="text-xs font-gothic text-gray-500">スタンダードプラン</span>
+                        </div>
+                        <img src="plan_a.png" class="w-full h-auto mix-blend-multiply hover:scale-105 transition duration-500" alt="Type A Plan">
+                    </div>
+                    <div class="border border-gray-200 bg-brand-gray p-6 relative">
+                        <div class="flex justify-between items-center mb-4 border-b border-gray-300 pb-2">
+                            <h4 class="font-serif text-2xl text-brand-gold">TYPE B</h4>
+                            <span class="text-xs font-gothic text-gray-500">拡張リビングプラン</span>
+                        </div>
+                        <img src="plan_b.png" class="w-full h-auto mix-blend-multiply hover:scale-105 transition duration-500" alt="Type B Plan">
+                    </div>
+                </div>
+                <p class="text-center text-xs text-gray-400 mt-2 font-gothic">※図面と現況が異なる場合は現況を優先</p>
+            </div>
+            
+            <div class="md:w-1/2 reveal sticky top-24" style="transition-delay: 0.1s;">
+                <span class="text-brand-gold text-xs tracking-[0.3em] block mb-6 font-serif">OUTLINE</span>
+                <h3 class="text-3xl text-brand-black mb-8 font-sans font-bold">募集条件・物件概要</h3>
+                <div class="overflow-hidden border border-gray-200 text-sm font-gothic">
+                    <div class="flex border-b border-gray-200">
+                        <div class="w-1/3 bg-brand-gray p-4 font-bold text-gray-600">賃料</div>
+                        <div class="w-2/3 p-4 font-bold text-lg text-brand-black">140,000円 〜 162,000円</div>
+                    </div>
+                    <div class="flex border-b border-gray-200">
+                        <div class="w-1/3 bg-brand-gray p-4 font-bold text-gray-600">共益費</div>
+                        <div class="w-2/3 p-4">6,000円</div>
+                    </div>
+                    <div class="flex border-b border-gray-200">
+                        <div class="w-1/3 bg-brand-gray p-4 font-bold text-gray-600">駐車場</div>
+                        <div class="w-2/3 p-4">16,500円（税込）<span class="text-xs text-gray-400 block">※要空き確認</span></div>
+                    </div>
+                    <div class="flex border-b border-gray-200">
+                        <div class="w-1/3 bg-brand-gray p-4 font-bold text-gray-600">間取り/面積</div>
+                        <div class="w-2/3 p-4">3LDK / 77.63㎡ 〜 80.19㎡</div>
+                    </div>
+                    <div class="flex border-b border-gray-200">
+                        <div class="w-1/3 bg-brand-gray p-4 font-bold text-gray-600">敷金/礼金</div>
+                        <div class="w-2/3 p-4 font-bold text-brand-gold">0ヶ月 / 0ヶ月 (キャンペーン中)</div>
+                    </div>
+                    <div class="flex">
+                        <div class="w-1/3 bg-brand-gray p-4 font-bold text-gray-600">設備</div>
+                        <div class="w-2/3 p-4 text-xs leading-relaxed">
+                             <span class="font-bold text-brand-black">都市ガス</span> / ロードヒーティング / インターネット無料 / オートロック / 宅配BOX
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 border-t border-gray-100 bg-brand-gray">
+        <div class="max-w-4xl mx-auto px-6 text-center mb-12 reveal">
+            <h3 class="font-serif text-3xl text-brand-black mb-2">Location</h3>
+            <p class="text-xs text-gray-500 tracking-widest font-gothic">地図・アクセス</p>
+        </div>
+        <div class="max-w-5xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-12 items-start reveal">
+            <div class="w-full h-80 border border-white shadow-sm map-filter">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2914.887295760822!2d141.296561!3d43.064821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x5f0b299a9b9b9b9b%3A0x0!2z5YyX5rW36YGT5pyt5bmM5biC6KW_5Yy65bGx44Gu5omL77yU5p2h77yW5LiB55uu77yS4oiS77yU77yW!5e0!3m2!1sja!2sjp!4v1600000000000!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                <p class="text-xs text-center mt-2 text-gray-500">〒063-0004 北海道札幌市西区山の手４条６丁目２−４６</p>
+            </div>
+            
+            <div>
+                 <h4 class="font-bold text-brand-black font-sans mb-4 border-b border-gray-300 pb-2">主な施設へのアクセス</h4>
+                 <ul class="space-y-3 text-sm text-gray-600 font-gothic">
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>サツドラ山の手店</span><span>100m (1分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>山の手公園</span><span>140m (2分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>札幌市立山の手小学校</span><span>170m (2分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>セブンイレブン山の手3条店</span><span>280m (4分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>ラルズマート</span><span>300m (4分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>札幌市立琴似中学校</span><span>350m (5分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>札幌市山の手図書館</span><span>500m (7分)</span></li>
+                    <li class="flex justify-between border-b border-gray-200 pb-1"><span>札幌市西区役所</span><span>900m (12分)</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6 reveal">
+             <div class="mb-12 text-center">
+                <span class="text-brand-gold text-xs tracking-[0.3em] block mb-4 font-serif">RENT SCHEDULE</span>
+                <h3 class="font-serif text-3xl text-brand-black mb-2">賃料表</h3>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-center rent-table border-collapse font-gothic text-sm">
+                    <thead>
+                        <tr>
+                            <th>号室</th>
+                            <th>間取り</th>
+                            <th>賃料</th>
+                            <th>共益費</th>
+                            <th>敷金</th>
+                            <th>礼金</th>
+                            <th>階数</th>
+                            <th>更新料</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>301</td><td>3LDK(A)</td><td>162,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>3F</td><td>9,900円</td></tr>
+                        <tr><td>302</td><td>3LDK(B)</td><td>160,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>3F</td><td>9,900円</td></tr>
+                        <tr><td>303</td><td>3LDK(C)</td><td>162,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>3F</td><td>9,900円</td></tr>
+                        <tr><td>201</td><td>3LDK(A)</td><td>160,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>2F</td><td>9,900円</td></tr>
+                        <tr><td>202</td><td>3LDK(B)</td><td>158,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>2F</td><td>9,900円</td></tr>
+                        <tr><td>203</td><td>3LDK(C)</td><td>160,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>2F</td><td>9,900円</td></tr>
+                        <tr><td>101</td><td>3LDK(A)</td><td>157,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>1F</td><td>9,900円</td></tr>
+                        <tr><td>102</td><td>3LDK(B)</td><td>140,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>1F</td><td>9,900円</td></tr>
+                        <tr><td>103</td><td>3LDK(C)</td><td>157,000円</td><td>6,000円</td><td>なし</td><td>なし</td><td>1F</td><td>9,900円</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-8 bg-gray-50 p-6 text-sm font-gothic text-gray-600">
+                <h5 class="font-bold mb-3 border-b border-gray-200 pb-2">■ 月額固定費</h5>
+                <ul class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <li>・町内会費：350円</li>
+                    <li>・リペアサービス：1,650円</li>
+                    <li>・保証会社月額：880円</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-32 bg-brand-black text-white px-6">
+        <div class="max-w-2xl mx-auto reveal">
+            <div class="text-center mb-12">
+                <span class="text-brand-gold text-xs tracking-[0.3em] block mb-4 font-serif">CONTACT / VIEWING</span>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 font-sans">内覧・お問い合わせ</h2>
+                <p class="text-sm text-gray-400 leading-loose font-gothic">
+                    ご質問、内覧のお申し込みは下記フォーム、<br>
+                    またはお電話にて承っております。
+                </p>
+            </div>
+
+            <form action="#" class="space-y-8 font-gothic mb-16">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">お名前</label>
+                        <input type="text" placeholder="例：山の手 太郎" class="input-minimal" required>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">電話番号</label>
+                        <input type="tel" placeholder="例：090-0000-0000" class="input-minimal" required>
+                    </div>
+                </div>
+                <div>
+                   <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">メールアドレス</label>
+                    <input type="email" placeholder="example@email.com" class="input-minimal" required>
+                </div>
+                <div>
+                    <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">お問い合わせ内容</label>
+                   <textarea rows="3" placeholder="内覧希望日や、ご質問などをご記入ください。" class="input-minimal"></textarea>
+                </div>
+                <div class="text-center pt-4">
+                    <button type="submit" class="bg-brand-gold text-white px-12 py-4 text-xs tracking-[0.2em] font-bold hover:bg-white hover:text-black transition duration-500 w-full md:w-auto">
+                      送信する
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center border-t border-gray-800 pt-12">
+                <p class="text-xs text-gray-500 mb-4 tracking-widest">お電話でのお問い合わせ</p>
+                <a href="tel:07026313612" class="inline-block bg-white text-black border border-white px-8 py-4 rounded font-bold tracking-widest hover:bg-gray-200 transition font-gothic text-sm">
+                    070-2631-3612 (担当:小坂)
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-black py-10 px-6 text-center text-white border-t border-gray-800 pb-28 md:pb-10">
+        <div class="max-w-7xl mx-auto">
+            <h3 class="font-serif text-2xl mb-4 text-white">KAIDO YAMANOTE</h3>
+            <div class="text-[10px] text-gray-500 font-serif tracking-widest">
+                © 2025 KAIDO ESTATE.
+            </div>
+        </div>
+    </footer>
+
+    <div class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white border-t border-gray-200 p-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
+        <div class="flex gap-2">
+            <a href="#contact" class="flex-1 bg-brand-black text-white font-bold text-center py-3 rounded text-xs tracking-widest flex items-center justify-center">
+                メールで問い合わせ
+            </a>
+           <a href="tel:07026313612" class="flex-1 bg-white border border-brand-black text-black font-bold text-center py-3 rounded text-xs tracking-widest flex items-center justify-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M8 1a5 5 0 0 0-5 5v1h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a6 6 0 1 1 12 0v6a2.5 2.5 0 0 1-2.5 2.5H9.366a1 1 0 0 1-.866.5h-1a1 1 0 1 1 0-2h1a1 1 0 0 1 .866.5H11.5A1.5 1.5 0 0 0 13 12h-1a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h1V6a5 5 0 0 0-5-5z"/></svg>
+                電話する
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Lightbox functionality
+        function openLightbox(element) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const src = element.querySelector('img').src;
+            
+            lightboxImg.src = src;
+            lightbox.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.remove('active');
+            document.body.style.overflow = ''; // Restore scrolling
+        }
+
+        // Animation observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+              if (entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Slide show
+        const slides = document.querySelectorAll('.hero-slide');
+        let currentSlide = 0;
+        function nextSlide() {
+            slides[currentSlide].classList.remove('active');
+            currentSlide = (currentSlide + 1) % slides.length;
+            slides[currentSlide].classList.add('active');
+        }
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
