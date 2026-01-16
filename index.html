@@ -706,31 +706,30 @@
                 </p>
             </div>
 
-            <form action="https://script.google.com/macros/s/REPLACE_WITH_GAS_URL/exec" method="POST" class="space-y-8 font-gothic mb-16">
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">お名前</label>
-                        <input type="text" name="name" placeholder="例：山の手 太郎" class="input-minimal" required>
-                    </div>
-                    <div>
-                        <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">電話番号</label>
-                        <input type="tel" name="tel" placeholder="例：090-0000-0000" class="input-minimal" required>
-                    </div>
+            <div class="font-gothic mb-16">
+                <div class="w-full h-[900px] md:h-[820px] bg-black/30 rounded">
+                    <iframe
+                        title="内覧・お問い合わせ Googleフォーム"
+                        src="https://docs.google.com/forms/d/e/1FAIpQLSeSSQLpFL6YCL2WQNVkY2E-wBWWK3W9Nm9JfP360MEjta_UZA/viewform?embedded=true"
+                        class="w-full h-full rounded"
+                        frameborder="0"
+                        marginheight="0"
+                        marginwidth="0"
+                    >
+                        読み込んでいます…
+                    </iframe>
                 </div>
-                <div>
-                   <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">メールアドレス</label>
-                    <input type="email" name="email" placeholder="example@email.com" class="input-minimal" required>
-                </div>
-                <div>
-                    <label class="block text-xs text-gray-400 mb-2 font-bold tracking-widest">お問い合わせ内容</label>
-                   <textarea name="message" rows="3" placeholder="内覧希望日や、ご質問などをご記入ください。" class="input-minimal"></textarea>
-                </div>
-                <div class="text-center pt-4">
-                    <button type="submit" class="bg-brand-gold text-white px-12 py-4 text-xs tracking-[0.2em] font-bold hover:bg-white hover:text-black transition duration-500 w-full md:w-auto">
-                      送信する
-                    </button>
-                </div>
-            </form>
+                <p class="text-xs text-gray-500 mt-4 text-center tracking-widest">
+                    うまく表示されない場合は
+                    <a
+                        href="https://docs.google.com/forms/d/e/1FAIpQLSeSSQLpFL6YCL2WQNVkY2E-wBWWK3W9Nm9JfP360MEjta_UZA/viewform"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="underline hover:text-white transition"
+                    >こちら</a>
+                    から開いてください。
+                </p>
+            </div>
             
             <div class="text-center border-t border-gray-800 pt-12">
                 <p class="text-xs text-gray-500 mb-4 tracking-widest">お電話でのお問い合わせ</p>
@@ -752,7 +751,7 @@
 
     <div class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-white border-t border-gray-200 p-3 shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.1)]">
         <div class="flex gap-2">
-            <a href="#contact" class="flex-1 bg-brand-black text-white font-bold text-center py-3 rounded text-xs tracking-widest flex items-center justify-center">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLSeSSQLpFL6YCL2WQNVkY2E-wBWWK3W9Nm9JfP360MEjta_UZA/viewform" target="_blank" rel="noopener noreferrer" class="flex-1 bg-brand-black text-white font-bold text-center py-3 rounded text-xs tracking-widest flex items-center justify-center">
                 メールで問い合わせ
             </a>
            <a href="tel:07026313612" class="flex-1 bg-white border border-brand-black text-black font-bold text-center py-3 rounded text-xs tracking-widest flex items-center justify-center gap-2">
