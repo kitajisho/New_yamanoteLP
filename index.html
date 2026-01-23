@@ -827,5 +827,44 @@
         }
         setInterval(nextSlide, 5000);
     </script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        // --------------------------------------------------
+        // 設定：あなたのGoogleフォームID（設定済み）
+        // --------------------------------------------------
+        const googleFormEntryId = 'entry.1738583425'; 
+        // --------------------------------------------------
+
+        // 1. URLについているパラメータ（?ref=〇〇）を取得する
+        const urlParams = new URLSearchParams(window.location.search);
+        const adValue = urlParams.get('ref');
+
+        // 2. もしパラメータが存在したら処理をする
+        if (adValue) {
+          // ページ内の "docs.google.com/forms" を含むリンクをすべて探す
+          const links = document.querySelectorAll('a[href*="docs.google.com/forms"]');
+          const iframes = document.querySelectorAll('iframe[src*="docs.google.com/forms"]');
+
+          function appendParam(target, attr) {
+            const current = target.getAttribute(attr);
+            if (!current) return;
+            const separator = current.includes('?') ? '&' : '?';
+            target.setAttribute(
+              attr,
+              current + separator + googleFormEntryId + '=' + encodeURIComponent(adValue)
+            );
+          }
+
+          links.forEach(function(link) {
+            // リンクにすでに「?」があるか確認して、つなぎ文字を決める
+            appendParam(link, 'href');
+          });
+
+          iframes.forEach(function(iframe) {
+            appendParam(iframe, 'src');
+          });
+        }
+      });
+    </script>
 </body>
 </html>
